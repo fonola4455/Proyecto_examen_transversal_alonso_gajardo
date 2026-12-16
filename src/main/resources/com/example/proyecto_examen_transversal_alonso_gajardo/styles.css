@@ -1,0 +1,52 @@
+.root {
+    -fx-font-family: "Times New Roman", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #e8ecef;
+}
+
+.header-panel {
+    -fx-background-color: #2b69a6;
+    -fx-padding: 12 15;
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+}
+
+.card-panel {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+}
+
+.btn-primary {
+    -fx-background-color: #3faeee;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12;
+}
+
+.btn-secondary {
+    -fx-background-color: #95a5a6;
+    -fx-text-fill: white;
+    -fx-padding: 6 12;
+}
+
+.btn-danger {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-padding: 6 12;
+}
+
+.stat-label {
+    -fx-font-weight: Extra bold;
+    -fx-text-fill: #2c3e50;
+}

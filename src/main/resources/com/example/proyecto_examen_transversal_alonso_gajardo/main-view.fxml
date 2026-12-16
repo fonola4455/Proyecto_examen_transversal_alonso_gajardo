@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="620.0" prefWidth="980.0" stylesheets="@styles.css"
+            xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+            fx:controller="com.example.proyecto_examen_transversal_alonso_gajardo.controller.MainController">
+
+    <top>
+        <VBox styleClass="header-panel">
+            <Label styleClass="header-title" text="CompuGAMING — Gestión de Taller técnico"/>
+            <Label styleClass="header-subtitle" text="Control de ingreso, diagnóstico, reparación y presupuestos de consolas"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0"/>
+            </padding>
+
+            <!-- Barra filtros y busqueda -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card-panel">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar" prefWidth="250.0" promptText="Código, marca, modelo o RUT dueño..."/>
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="150.0"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#onNuevaConsola" styleClass="btn-primary" text="+ Nueva Consola"/>
+                <Button onAction="#onEditarConsola" styleClass="btn-secondary" text="Editar"/>
+                <Button onAction="#onEliminarConsola" styleClass="btn-danger" text="Eliminar"/>
+            </HBox>
+
+            <!-- tabla principal -->
+            <TableView fx:id="tablaConsolas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="85.0" text="Código"/>
+                    <TableColumn fx:id="colTipo" prefWidth="105.0" text="Tipo"/>
+                    <TableColumn fx:id="colEquipo" prefWidth="180.0" text="Marca / Modelo"/>
+                    <TableColumn fx:id="colPropietario" prefWidth="190.0" text="Propietario"/>
+                    <TableColumn fx:id="colEstado" prefWidth="140.0" text="Estado"/>
+                    <TableColumn fx:id="colGarantia" prefWidth="90.0" text="Garantía"/>
+                    <TableColumn fx:id="colCosto" prefWidth="130.0" text="Costo Estimado"/>
+                </columns>
+            </TableView>
+
+            <!-- Barra de resumen -->
+            <HBox alignment="CENTER_LEFT" spacing="25.0" styleClass="card-panel">
+                <Label fx:id="lblTotalConsolas" styleClass="stat-label" text="Total consolas: 0"/>
+                <Label fx:id="lblTotalPresupuesto" styleClass="stat-label" text="Presupuesto acumulado: $0"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

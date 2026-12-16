@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="520.0" spacing="14.0" stylesheets="@styles.css"
+      xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+      fx:controller="com.example.proyecto_examen_transversal_alonso_gajardo.controller.FormConsolaController">
+
+    <padding>
+        <Insets bottom="20.0" left="22.0" right="22.0" top="20.0"/>
+    </padding>
+
+    <Label fx:id="lblTituloFormulario" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Registrar Nueva Consola"/>
+
+    <!-- datos propietario -->
+    <VBox spacing="8.0" styleClass="card-panel">
+        <Label style="-fx-font-weight: bold;" text="Datos del Propietario"/>
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="150.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtRut" promptText="Ej: 18.456.789-2" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Nombre Completo:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtNombrePropietario" promptText="Nombre y apellido" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Teléfono (9 dígitos):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtTelefono" promptText="Ej: 987654321" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        </GridPane>
+    </VBox>
+
+    <!-- datos de consola -->
+    <VBox spacing="8.0" styleClass="card-panel">
+        <Label style="-fx-font-weight: bold;" text="Datos de la Consola"/>
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="150.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Código (6 dígitos 1-9):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtCodigo" promptText="Ej: 482915" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Tipo de Consola:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="cmbTipoConsola" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtMarca" promptText="Ej: Sony, Nintendo, Microsoft" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Modelo:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="txtModelo" promptText="Ej: PlayStation 5, Switch OLED" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <Label text="Año (1993 - 2026):" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <TextField fx:id="txtAnio" promptText="Ej: 2022" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+            <Label text="Problema Reportado:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+            <TextField fx:id="txtProblema" promptText="Descripción de la falla" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+            <Label text="Estado Reparación:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+            <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+        </GridPane>
+    </VBox>
+
+    <!-- atributos específicos de cada tipo -->
+    <VBox spacing="8.0" styleClass="card-panel">
+        <Label style="-fx-font-weight: bold;" text="Especificaciones Técnicas (según tipo)"/>
+        <GridPane hgap="10.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="150.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Consumo (W):" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtConsumo" promptText="Sobremesa: 50-400 | Híbrida: 15-100" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Almacenamiento:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="cmbAlmacenamiento" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Voltaje Batería (V):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtVoltaje" promptText="Portátil: 3.7-12 | Híbrida: 3.7-15" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Pantalla (Pulgadas):" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="txtPantalla" promptText="Portátil: 3.0 - 8.5" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Botones funcionales -->
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button onAction="#onCancelar" styleClass="btn-secondary" text="Cancelar"/>
+        <Button onAction="#onGuardar" styleClass="btn-primary" text="Guardar Consola"/>
+    </HBox>
+</VBox>
